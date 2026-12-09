@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 32 · Invitación</title>
+<meta name="description" content="Nuevo nivel desbloqueado: vení a la fiesta del Level 32. Viernes 18/12.">
+<meta property="og:title" content="LEVEL 32 · ¡Nuevo nivel desbloqueado!">
+<meta property="og:description" content="Vení a la fiesta del Level 32. Viernes 18/12. Jugá, sumate a la playlist y confirmá.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a1c2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a retro game's level-up screen: cheerful, cheeky, relaxed
+   IDEA the invitation is a tiny arcade cabinet: a playable level, then in-game dialog boxes
+   PICTURE a playable pixel sunset where the party-hat hero catches falling coins and dodges bugs
+   COLOUR sunset orange sky, deep night-ink dialog boxes, coin yellow accent, grass green support; fixed in both themes
+   TYPE Press Start 2P for titles and buttons, Pixelify Sans for text
+   LAYOUT one column, max 560px; game, title, XP bar, top 10, party, soundtrack, RSVP */
+:root{color-scheme:dark;--bg:#1a1c2c;--box:#262b44;--ink:#f4f4f4;--dim:#b8bdd6;--coin:#ffd23f;--grass:#38b764;--pink:#ff5d8f;--line:#f4f4f4;--edge:#565c84}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.45 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+main{max-width:560px;margin:0 auto;padding:0 0 40px}
+.ph{color:var(--coin);border-bottom:2px dashed var(--coin)}
+.mock{font-size:15px;color:var(--bg);background:var(--coin);padding:6px 10px;text-align:center;font-weight:700;margin:0}
+
+.game{position:relative;aspect-ratio:16/10;background:#ff8a4c;user-select:none;-webkit-user-select:none}
+.game canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;display:block}
+.hud{position:absolute;inset:8px 10px auto;display:flex;justify-content:space-between;font:12px/1 "Press Start 2P",monospace;color:#fff;text-shadow:2px 2px 0 #000;pointer-events:none}
+.hud .lives{color:var(--pink)}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;background:rgba(26,28,44,.72);text-align:center}
+.ov[hidden]{display:none}
+.ov h3{font:clamp(14px,4.5vw,20px)/1.4 "Press Start 2P",monospace;margin:0;color:var(--coin);text-shadow:3px 3px 0 #000}
+.ov p{margin:0;font-size:16px}
+.ov .row{display:flex;gap:8px;width:min(100%,340px)}
+.ov .row[hidden]{display:none}
+.ov input{flex:1;margin:0}
+.ov .b{min-height:46px}
+
+.pad{padding:0 14px}
+.unlock{font:12px/1.6 "Press Start 2P",monospace;color:var(--coin);margin:20px 0 6px;text-align:center}
+h1{font:clamp(40px,13vw,64px)/1.1 "Press Start 2P",monospace;margin:0;text-align:center;text-shadow:4px 4px 0 var(--pink)}
+.sub{text-align:center;margin:10px 0 18px;color:var(--dim)}
+.xp{margin:0 0 26px}
+.xp .lab{display:flex;justify-content:space-between;font:10px/1.6 "Press Start 2P",monospace;margin-bottom:16px}
+.xp .wrap{position:relative}
+.xp .track{height:20px;border:3px solid var(--line);background:var(--bg);padding:2px}
+.xp .fill{height:100%;background:repeating-linear-gradient(90deg,var(--grass) 0 10px,#2a9152 10px 12px);width:0}
+.xp .mark{position:absolute;top:-12px;bottom:-4px;width:4px;margin-left:-2px;background:var(--coin)}
+.xp .mark::before{content:"";position:absolute;top:0;left:-4px;width:12px;height:8px;background:var(--coin)}
+.xp .pct{margin:8px 0 0;font:12px/1.6 "Press Start 2P",monospace;color:var(--dim);text-align:center;font-variant-numeric:tabular-nums}
+
+.box{background:var(--box);border:4px solid var(--line);box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--edge);padding:16px;margin:0 8px 26px}
+h2{font:13px/1.5 "Press Start 2P",monospace;color:var(--coin);margin:0 0 12px}
+.kv{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px 10px;margin:0}
+.kv dt{color:var(--dim)}.kv dd{margin:0;font-weight:600}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.b{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px;border:3px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:10px/1.6 "Press Start 2P",monospace;box-shadow:4px 4px 0 #000;cursor:pointer}
+.b:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.b.main{grid-column:1/-1;background:var(--grass);color:#0b2414;font-size:12px;min-height:58px}
+.b.off{border-style:dashed;border-color:var(--coin);color:var(--coin);box-shadow:none;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.note{color:var(--dim);font-size:15px;margin:12px 0 0}
+
+.top{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.top li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 8px;background:var(--bg)}
+.top li:nth-child(1) .n{color:var(--coin)}
+.top .n{font:10px "Press Start 2P",monospace;color:var(--dim)}
+.top .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.top .s{font:11px "Press Start 2P",monospace;color:var(--coin)}
+.top li.me{outline:2px solid var(--pink)}
+.top .empty{display:block;color:var(--dim);background:none;padding:0}
+
+.choice{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:84px}
+.ch{min-height:76px;font-size:11px;flex-direction:column;gap:6px;transition:transform .25s ease}
+.ch small{font:600 15px "Pixelify Sans",sans-serif;color:var(--dim)}
+.ch.yes{background:var(--grass);color:#0b2414}.ch.yes small{color:#0b2414}
+.ch.yes[aria-expanded=true]{outline:3px solid var(--coin);outline-offset:3px}
+.ch.no{background:#3a2034;border-color:var(--pink);color:var(--pink);position:relative;z-index:1}
+.ch.no.gone{visibility:hidden}
+.taunt{min-height:1.5em;margin:10px 0 0;color:var(--pink);font-weight:700;text-align:center}
+.panel{margin-top:16px;padding-top:16px;border-top:3px dashed var(--edge)}
+.panel[hidden]{display:none}
+label.f{display:block;color:var(--dim);margin:0 0 4px;font-size:16px}
+input[type=text]{width:100%;font:18px "Pixelify Sans",sans-serif;padding:10px 12px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px;border-radius:0}
+.step{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.step button{width:44px;height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font:14px "Press Start 2P",monospace;cursor:pointer}
+.step button:disabled{opacity:.35}
+.step output{min-width:2.5ch;text-align:center;font:16px "Press Start 2P",monospace;color:var(--coin)}
+.err{color:var(--pink);font-weight:700;margin:8px 0 0}
+.err:empty{display:none}
+.foot{text-align:center;font:10px/1.8 "Press Start 2P",monospace;color:var(--dim);margin:0}
+.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}.ch{transition:none}}
+</style>
+</head>
+<body>
+<main>
+
+<div class="game" id="game">
+  <canvas id="cv" width="160" height="100" role="img" aria-label="Minijuego en pixel art: un personaje con gorro de fiesta junta monedas y esquiva bichos sobre un atardecer"></canvas>
+  <div class="hud"><span id="hudS">0</span><span class="lives" id="hudL"></span></div>
+  <div class="ov" id="ovStart">
+    <h3>¡JUNTÁ MONEDAS!</h3>
+    <p>Mové al jugador tocando o arrastrando (o con las flechas). Esquivá los bichos.</p>
+    <button class="b main" id="play1" type="button" style="width:min(100%,300px)"><span class="blink">▶&nbsp;</span>JUGAR</button>
+  </div>
+  <div class="ov" id="ovOver" hidden>
+    <h3>GAME OVER</h3>
+    <p id="ovScore"></p>
+    <div class="row" id="saveRow"><input type="text" id="pName" maxlength="20" autocomplete="nickname" placeholder="Tu nombre" aria-label="Tu nombre para el ranking"><button class="b" id="save" type="button">GUARDAR</button></div>
+    <p id="saveMsg" class="err"></p>
+    <button class="b main" id="play2" type="button" style="width:min(100%,300px)">OTRA VEZ</button>
+  </div>
+</div>
+
+<div class="pad">
+  <p class="unlock">¡NUEVO NIVEL DESBLOQUEADO!</p>
+  <h1>LEVEL 32</h1>
+  <p class="sub"><span class="ph" id="nm">Tu nombre</span> sube de nivel y te invita a la party.</p>
+  <div class="xp">
+    <div class="lab"><span>LV 31</span><span>LV 32</span></div>
+    <div class="wrap">
+      <div class="track" role="progressbar" aria-label="Experiencia hasta el nivel 32" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
+      <span class="mark" id="mark" title="Día de la fiesta: viernes 18/12" aria-hidden="true"></span>
+    </div>
+    <p class="pct" id="pct"></p>
+  </div>
+</div>
+
+<section class="box" aria-labelledby="h-top">
+  <h2 id="h-top">TOP 10</h2>
+  <ol class="top" id="top"><li class="empty">Todavía nadie jugó. ¡Estrenalo!</li></ol>
+  <p class="note" id="topNote">Ranking guardado en este dispositivo.</p>
+</section>
+
+<section class="box" aria-labelledby="h-party">
+  <h2 id="h-party">MISIÓN: LA FIESTA</h2>
+  <dl class="kv">
+    <dt>Día</dt><dd>viernes 18/12/2026</dd>
+    <dt>Hora</dt><dd id="hora"><span class="ph">a definir</span></dd>
+    <dt>Mapa</dt><dd id="lugar"><span class="ph">lugar a definir</span></dd>
+  </dl>
+  <div class="btns">
+    <a class="b" id="calP" href="#" target="_blank" rel="noopener">GUARDAR FIESTA 18/12</a>
+    <a class="b" id="calB" href="#" target="_blank" rel="noopener">GUARDAR CUMPLE 21/12</a>
+  </div>
+  <p class="note">Abren Google Calendar con el evento listo.<span id="horaNote"> La hora de la fiesta es provisoria hasta que la definamos.</span></p>
+</section>
+
+<section class="box" aria-labelledby="h-ost">
+  <h2 id="h-ost">♪ SOUNDTRACK</h2>
+  <p style="margin:0">La música de este nivel la elegimos entre todos: sumá tus temas a la playlist colaborativa.</p>
+  <div class="btns"><span class="b off main" id="play" role="link" aria-disabled="true">LINK DE SPOTIFY PENDIENTE</span></div>
+</section>
+
+<section class="box" aria-labelledby="h-rsvp">
+  <h2 id="h-rsvp">¿TE UNÍS A LA PARTY?</h2>
+  <div class="choice" id="choice">
+    <button class="b ch yes" id="goYes" type="button" aria-expanded="false" aria-controls="yesPanel">JUGADOR LISTO<small>voy</small></button>
+    <button class="b ch no" id="goNo" type="button">GAME OVER<small>no puedo</small></button>
+  </div>
+  <p class="taunt" id="taunt" aria-live="polite"></p>
+
+  <form class="panel" id="yesPanel" hidden novalidate>
+    <label class="f" for="who">Nombre del jugador</label>
+    <input type="text" id="who" autocomplete="name" placeholder="Tu nombre">
+    <label class="f" id="qtyL">Jugadores</label>
+    <div class="step" role="group" aria-labelledby="qtyL"><button type="button" id="minus" aria-label="Un jugador menos">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="Un jugador más">+</button></div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="btns"><a class="b main" id="send" href="#" target="_blank" rel="noopener"><span class="blink">▶&nbsp;</span>PRESS START · WHATSAPP</a></div>
+    <p class="note">Se abre WhatsApp con el mensaje armado.<span id="phoneNote"> Por ahora te deja elegir a quién mandárselo.</span></p>
+  </form>
+
+  <form class="panel" id="noPanel" hidden novalidate>
+    <p style="margin:0 0 10px">Bueno, bueno… si de verdad no podés, avisá así:</p>
+    <label class="f" for="who2">Tu nombre</label>
+    <input type="text" id="who2" autocomplete="name" placeholder="Tu nombre">
+    <p class="err" id="err2" role="alert"></p>
+    <div class="btns"><a class="b main" id="send2" href="#" target="_blank" rel="noopener" style="background:#3a2034;color:var(--pink);border-color:var(--pink)">AVISAR POR WHATSAPP</a></div>
+  </form>
+</section>
+<p class="foot">CONTINUE? 18/12</p>
+</main>
+
+<script>
+{
+  /* ================== DATOS DE LA FIESTA: completá acá ==================
+     name:     tu nombre o apodo (vacío = se muestra "Tu nombre" marcado)
+     phone:    WhatsApp con código de país, solo números, ej. '59899123456'
+     time:     true cuando la hora de start/end sea la definitiva
+     start/end: inicio y fin de la fiesta (hora de Montevideo, -03:00)
+     place:    dirección o nombre del lugar
+     mapUrl:   link de Google Maps del lugar (opcional)
+     playlist: link de la playlist colaborativa de Spotify
+     ====================================================================== */
+  const P={
+    name:'',
+    phone:'',
+    time:false,
+    start:'2026-12-18T21:00:00-03:00',
+    end:'2026-12-19T03:00:00-03:00',
+    place:'',
+    mapUrl:'',
+    bday:'20261221',
+    playlist:'',
+    /* TOP 10 compartido (Supabase). Vacío = ranking solo en cada celular */
+    sbUrl:'',
+    sbKey:''
+  };
+  const $=id=>document.getElementById(id);
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  if(P.name){$('nm').textContent=P.name;$('nm').className='';}
+  const who=P.name||'el cumpleañero';
+  if(P.time){const hm=d=>new Date(d).toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Montevideo'});
+    $('hora').textContent=hm(P.start)+' a '+hm(P.end);$('horaNote').remove();}
+  if(P.place){const dd=$('lugar');dd.textContent='';
+    if(P.mapUrl){const a=document.createElement('a');a.href=P.mapUrl;a.target='_blank';a.rel='noopener';a.textContent=P.place;a.style.color='var(--coin)';dd.append(a);}else dd.textContent=P.place;}
+  if(P.phone)$('phoneNote').remove();
+
+  /* ---------- calendario y playlist ---------- */
+  const z=s=>new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const gcal=(t,d,det,loc)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+d+'&details='+encodeURIComponent(det)+(loc?'&location='+encodeURIComponent(loc):'');
+  $('calP').href=gcal('Level 32: fiesta de '+who,z(P.start)+'/'+z(P.end),'Nuevo nivel desbloqueado. ¡Vení a la party!',P.place);
+  $('calB').href=gcal('Cumple 32 de '+who,P.bday+'/20261222','Hoy sube a nivel 32. ¡Mandale un saludo!');
+  if(P.playlist){const a=document.createElement('a');a.className='b main';a.href=P.playlist;a.target='_blank';a.rel='noopener';a.textContent='▶ ABRIR PLAYLIST';$('play').replaceWith(a);}
+
+  /* ---------- barra de XP en vivo (del cumple 31 al 32, según día y hora actual) ---------- */
+  const a0=new Date('2025-12-21T00:00:00-03:00').getTime(),a1=new Date('2026-12-21T00:00:00-03:00').getTime();
+  const partyPct=(new Date(P.start).getTime()-a0)/(a1-a0)*100;
+  $('mark').style.left=partyPct.toFixed(3)+'%';
+  const xp=()=>{const p=Math.max(0,Math.min(100,(Date.now()-a0)/(a1-a0)*100));
+    $('fill').style.width=p.toFixed(3)+'%';$('track').setAttribute('aria-valuenow',Math.round(p));
+    $('pct').textContent=p>=100?'100%':p.toFixed(4).replace('.',',')+'%';};
+  xp();const xpTimer=setInterval(xp,1000);
+
+  /* ---------- top 10 ---------- */
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let local=[];try{local=JSON.parse(store.get('lv32-top')||'[]');if(!Array.isArray(local))local=[];}catch(e){local=[];}
+  let shared=null,lastMine=null;
+  const renderTop=()=>{const list=(shared||local).slice().sort((a,b)=>b.score-a.score).slice(0,10);
+    $('top').innerHTML=list.length?list.map((r,i)=>`<li${r.me||(lastMine&&r.at===lastMine)?' class="me"':''}><span class="n">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="s">${Number(r.score)||0}</span></li>`).join('')
+      :'<li class="empty">Todavía nadie jugó. ¡Estrenalo!</li>';};
+  renderTop();
+  const SB=P.sbUrl&&P.sbKey?{url:P.sbUrl.replace(/\/$/,'')+'/rest/v1/scores',h:{apikey:P.sbKey,Authorization:'Bearer '+P.sbKey,'Content-Type':'application/json'}}:null;
+  const loadShared=async()=>{if(!SB)return;try{
+    const r=await fetch(SB.url+'?select=name,score,at&order=score.desc,at.asc&limit=10',{headers:SB.h});if(!r.ok)return;
+    shared=(await r.json()).map(v=>({name:String(v.name||'?').slice(0,20),score:Number(v.score)||0,at:new Date(v.at).getTime()}));
+    $('topNote').textContent='Ranking compartido entre todos los invitados.';renderTop();}catch(e){}};
+  if(SB){loadShared();setInterval(()=>{if(!document.hidden)loadShared();},20000);}
+  const saveScore=async(name,score)=>{
+    const at=Date.now();
+    if(SB){try{const r=await fetch(SB.url,{method:'POST',headers:{...SB.h,Prefer:'return=representation'},body:JSON.stringify({name,score})});
+      if(r.ok){const [row]=await r.json();lastMine=new Date(row.at).getTime();}}catch(e){}await loadShared();}
+    local.push({name,score,at});local=local.sort((a,b)=>b.score-a.score).slice(0,10);store.set('lv32-top',JSON.stringify(local));if(!SB)lastMine=at;
+    renderTop();};
+
+  /* ---------- minijuego ---------- */
+  const cv=$('cv'),cx=cv.getContext('2d'),W=160,H=100,GY=84;
+  const bg=document.createElement('canvas');bg.width=W;bg.height=H;const b=bg.getContext('2d');
+  const r=(x,y,w,h)=>b.fillRect(x,y,w,h);
+  const fill=col=>b.fillStyle=col;
+  fill('#ff8a4c');r(0,0,W,H);fill('#e8615a');r(0,0,W,14);fill('#f2724f');r(0,14,W,10);fill('#ffa95c');r(0,46,W,12);fill('#ffc46b');r(0,58,W,10);
+  fill('#fff2a8');r(116,22,12,12);r(114,24,16,8);r(118,20,8,16);
+  fill('rgba(255,255,255,.85)');[[14,18],[70,10],[138,30]].forEach(([x,y])=>{r(x,y,14,3);r(x+3,y-3,8,3);r(x-2,y+3,18,2);});
+  const hill=(x,w,top,col)=>{fill(col);for(let i=0;i<w;i+=4){const d=Math.abs(i-w/2)/(w/2);r(x+i,Math.round(top+d*d*18),4,84);}};
+  hill(-10,70,52,'#2a9152');hill(90,80,48,'#2a9152');hill(30,70,60,'#38b764');hill(120,60,62,'#38b764');
+  for(let x=0;x<W;x+=8){fill('#8a4b2a');r(x,GY,8,16);fill('#5fd07e');r(x,GY,8,2);fill('#6e3a20');r(x,90,7,1);r(x+3,95,1,5);}
+  fill('#ff5d8f');r(134,72,22,12);fill('#fff');r(134,72,22,3);r(136,75,2,2);r(144,75,2,2);r(152,75,2,2);fill('#ffe3b3');r(136,64,18,8);fill('#fff');r(136,64,18,2);
+  [139,144,149].forEach(x=>{fill('#4ec3ff');r(x,59,2,5);fill('#ffd23f');r(x,56,2,3);});
+
+  const COL={y:'#ffd23f',h:'#ff5d8f',k:'#1a1c2c',s:'#ffcc99',t:'#41a6f6',b:'#3b5dc9',o:'#f0a020',c:'#4ec3ff',g:'#9b5de5',r:'#ff3b3b'};
+  const SPR={
+    hero:['....yy....','...hhhh...','..hhyyhh..','.kkkkkkkk.','.kssssssk.','.ssksskss.','.ssssssss.','..sskkss..','.tttttttt.','stttttttts','..bbbbbb..','..bb..bb..','.kkk..kkk.'],
+    coin:['.yy.','yooy','yyoy','yooy','.yy.'],
+    star:['..c..','.ccc.','ccccc','.ccc.','c...c'],
+    bug:['k....k','.kggk.','grggrg','gggggg','k.kk.k']};
+  const draw=(m,x,y,s)=>{for(let j=0;j<m.length;j++)for(let i=0;i<m[j].length;i++){const c=COL[m[j][i]];if(c){cx.fillStyle=c;cx.fillRect(Math.round(x+i*s),Math.round(y+j*s),s,s);}}};
+
+  const HW=20,HH=26;
+  let st='idle',hx=70,tx=null,keys={},items=[],score=0,lives=3,t=0,spawn=0,inv=0,last=0,raf=0,pops=[];
+  const hud=()=>{$('hudS').textContent=score;$('hudL').textContent='♥'.repeat(Math.max(0,lives));};
+  const frame=()=>{cx.drawImage(bg,0,0);
+    items.forEach(it=>draw(SPR[it.k],it.x,it.y,2));
+    if(!(inv>0&&Math.floor(inv*10)%2))draw(SPR.hero,hx,GY-HH,2);
+    cx.font='8px monospace';cx.textAlign='center';pops.forEach(p=>{cx.fillStyle=p.c;cx.fillText(p.txt,p.x,p.y);});};
+  const over=()=>{st='over';$('ovScore').textContent=`Juntaste ${score} ${score===1?'punto':'puntos'}.`;
+    $('pName').value=store.get('lv32-name')||$('who').value.trim()||'';$('saveMsg').textContent='';$('saveRow').hidden=score<=0;$('save').disabled=false;$('ovOver').hidden=false;};
+  const loop=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;
+    if(st==='play'){t+=dt;
+      let dir=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);
+      if(dir)tx=null;else if(tx!==null){const d=tx-(hx+HW/2);dir=Math.abs(d)<2?0:Math.sign(d);}
+      hx=Math.max(0,Math.min(W-HW,hx+dir*95*dt));
+      spawn-=dt;if(spawn<=0){spawn=Math.max(.32,.85-t*.012);const q=Math.random(),k=q<.07?'star':q<.27+Math.min(.15,t*.004)?'bug':'coin';
+        const w=k==='bug'?12:k==='star'?10:8;items.push({k,x:Math.random()*(W-w),y:-12,w,h:10,v:32+Math.min(70,t*1.6)+Math.random()*10});}
+      if(inv>0)inv-=dt;
+      items=items.filter(it=>{it.y+=it.v*dt;
+        const hit=it.x<hx+HW-3&&it.x+it.w>hx+3&&it.y<GY&&it.y+it.h>GY-HH+4;
+        if(hit){if(it.k==='bug'){if(inv<=0){lives--;inv=1.2;pops.push({txt:'-1',x:hx+HW/2,y:GY-HH-2,c:'#ff3b3b',l:.8});}}
+          else{const p=it.k==='star'?5:1;score+=p;pops.push({txt:'+'+p,x:it.x+it.w/2,y:it.y,c:it.k==='star'?'#4ec3ff':'#fff2a8',l:.6});}
+          hud();return false;}
+        return it.y<GY;});
+      pops=pops.filter(p=>{p.l-=dt;p.y-=14*dt;return p.l>0;});
+      if(lives<=0)over();}
+    frame();if(st==='play')raf=requestAnimationFrame(loop);};
+  const start=()=>{st='play';items=[];pops=[];score=0;lives=3;t=0;spawn=.4;inv=0;hx=70;tx=null;hud();
+    $('ovStart').hidden=true;$('ovOver').hidden=true;cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(loop);};
+  const px=e=>{const rc=cv.getBoundingClientRect();return (e.clientX-rc.left)/rc.width*W;};
+  cv.addEventListener('pointerdown',e=>{if(st!=='play')return;tx=px(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(st==='play'&&(e.buttons||e.pointerType!=='mouse'))tx=px(e);});
+  cv.addEventListener('pointerup',()=>{tx=null;});
+  cv.addEventListener('pointercancel',()=>{tx=null;});
+  addEventListener('keydown',e=>{if(st==='play'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){keys[e.key]=true;e.preventDefault();}});
+  addEventListener('keyup',e=>{keys[e.key]=false;});
+  document.addEventListener('visibilitychange',()=>{if(st!=='play')return;cancelAnimationFrame(raf);if(!document.hidden){last=performance.now();raf=requestAnimationFrame(loop);}});
+  $('play1').addEventListener('click',start);$('play2').addEventListener('click',start);
+  $('save').addEventListener('click',async()=>{const n=$('pName').value.trim().slice(0,20);
+    if(!n){$('saveMsg').textContent='Poné tu nombre para el ranking.';$('pName').focus();return;}
+    store.set('lv32-name',n);$('save').disabled=true;await saveScore(n,score);$('saveRow').hidden=true;$('saveMsg').textContent='¡Guardado en el TOP 10!';});
+  $('pName').addEventListener('keydown',e=>{if(e.key==='Enter')$('save').click();});
+  hud();frame();
+
+  /* ---------- confirmación ---------- */
+  let qty=1,tries=0;
+  const name0=store.get('lv32-name');if(name0){$('who').value=name0;$('who2').value=name0;}
+  const build=()=>{const n=$('who').value.trim()||'…';
+    $('send').href='https://wa.me/'+P.phone+'?text='+encodeURIComponent(`🎮 Jugador ${n} listo para el Level 32. Somos ${qty} ${qty===1?'jugador':'jugadores'}. ¡Nos vemos en la party!`);
+    const n2=$('who2').value.trim()||'…';
+    $('send2').href='https://wa.me/'+P.phone+'?text='+encodeURIComponent(`👾 Game over para ${n2}: no llego a la fiesta. ¡Feliz nivel 32!`);};
+  const sync=()=>{$('qty').textContent=qty;$('minus').disabled=qty<=1;$('plus').disabled=qty>=10;build();};
+  $('minus').addEventListener('click',()=>{if(qty>1){qty--;sync();}});
+  $('plus').addEventListener('click',()=>{if(qty<10){qty++;sync();}});
+  $('goYes').addEventListener('click',()=>{const open=$('yesPanel').hidden;$('yesPanel').hidden=!open;$('goYes').setAttribute('aria-expanded',String(open));$('noPanel').hidden=true;if(open)$('who').focus();});
+  const TAUNTS=['¡Ey! ¿A dónde vas?','No tan rápido…','El botón no quiere','Casi… seguí intentando','Último intento'];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('goNo').addEventListener('click',()=>{
+    const btn=$('goNo');tries++;
+    if(tries>=6){btn.classList.add('gone');$('taunt').textContent='Está bien, te dejamos ir…';$('noPanel').hidden=false;$('yesPanel').hidden=true;$('goYes').setAttribute('aria-expanded','false');return;}
+    const s=Math.max(.4,1-tries*.12),w=$('choice').clientWidth,bw=btn.offsetWidth,bh=btn.offsetHeight;
+    const minX=-btn.offsetLeft,maxX=w-btn.offsetLeft-bw,dx=reduce?0:minX+Math.random()*(maxX-minX),dy=reduce?0:(Math.random()*2-1)*bh*.6;
+    btn.style.transform=`translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px) scale(${s})`;
+    $('taunt').textContent=TAUNTS[Math.min(tries-1,TAUNTS.length-1)];});
+  const check=(inp,err,a)=>$(a).addEventListener('click',e=>{if(!$(inp).value.trim()){e.preventDefault();$(err).textContent='Ingresá tu nombre.';$(inp).focus();}else store.set('lv32-name',$(inp).value.trim());});
+  check('who','err','send');check('who2','err2','send2');
+  ['who','who2'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';$('err2').textContent='';build();}));
+  document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
+  sync();
+}
+</script>
+</body>
+</html>
