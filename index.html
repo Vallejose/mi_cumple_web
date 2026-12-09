@@ -98,6 +98,7 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
 .step button{width:44px;height:44px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font:14px "Press Start 2P",monospace;cursor:pointer}
 .step button:disabled{opacity:.35}
 .step output{min-width:2.5ch;text-align:center;font:16px "Press Start 2P",monospace;color:var(--coin)}
+.lead{margin:0 0 12px;font-size:24px;color:var(--coin)}
 .err{color:var(--pink);margin:8px 0 0}
 .err:empty{display:none}
 .foot{text-align:center;font:12px/1.8 "Press Start 2P",monospace;color:var(--dim);margin:0}
@@ -175,13 +176,11 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
   <p class="taunt" id="taunt" aria-live="polite"></p>
 
   <form class="panel" id="yesPanel" hidden novalidate>
+    <p class="lead">¡Si querés podés confirmar tu participación!</p>
     <label class="f" for="who">Nombre del jugador</label>
     <input type="text" id="who" autocomplete="name" placeholder="Tu nombre">
-    <label class="f" id="qtyL">Jugadores</label>
-    <div class="step" role="group" aria-labelledby="qtyL"><button type="button" id="minus" aria-label="Un jugador menos">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="Un jugador más">+</button></div>
     <p class="err" id="err" role="alert"></p>
     <div class="btns"><a class="b main" id="send" href="#" target="_blank" rel="noopener"><span class="blink">▶&nbsp;</span>PRESS START · WHATSAPP</a></div>
-    <p class="note">Se abre WhatsApp con el mensaje armado.<span id="phoneNote"> Por ahora te deja elegir a quién mandárselo.</span></p>
   </form>
 
   <form class="panel" id="noPanel" hidden novalidate>
@@ -227,7 +226,6 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     $('hora').textContent=hm(P.start)+' hs';$('horaNote').remove();}
   if(P.place||P.mapUrl){const dd=$('lugar');dd.textContent='';
     if(P.mapUrl){const a=document.createElement('a');a.href=P.mapUrl;a.target='_blank';a.rel='noopener';a.textContent=P.place||'Ver en Google Maps ↗';a.style.color='var(--coin)';dd.append(a);}else dd.textContent=P.place;}
-  if(P.phone)$('phoneNote').remove();
 
   /* ---------- calendario y playlist ---------- */
   const z=s=>new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
@@ -332,15 +330,12 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
   hud();frame();
 
   /* ---------- confirmación ---------- */
-  let qty=1,tries=0;
+  let tries=0;
   const name0=store.get('lv32-name');if(name0){$('who').value=name0;$('who2').value=name0;}
   const build=()=>{const n=$('who').value.trim()||'…';
-    $('send').href='https://wa.me/'+P.phone+'?text='+encodeURIComponent(`🎮 Jugador ${n} listo para el Level 32. Somos ${qty} ${qty===1?'jugador':'jugadores'}. ¡Nos vemos en la party!`);
+    $('send').href='https://wa.me/'+P.phone+'?text='+encodeURIComponent(`🎮 Jugador ${n} listo para el Level 32. ¡Nos vemos en la party!`);
     const n2=$('who2').value.trim()||'…';
     $('send2').href='https://wa.me/'+P.phone+'?text='+encodeURIComponent(`👾 Game over para ${n2}: no llego a la fiesta. ¡Feliz nivel 32!`);};
-  const sync=()=>{$('qty').textContent=qty;$('minus').disabled=qty<=1;$('plus').disabled=qty>=10;build();};
-  $('minus').addEventListener('click',()=>{if(qty>1){qty--;sync();}});
-  $('plus').addEventListener('click',()=>{if(qty<10){qty++;sync();}});
   $('goYes').addEventListener('click',()=>{const open=$('yesPanel').hidden;$('yesPanel').hidden=!open;$('goYes').setAttribute('aria-expanded',String(open));$('noPanel').hidden=true;if(open)$('who').focus();});
   const TAUNTS=['¡Ey! ¿A dónde vas?','No tan rápido…','El botón no quiere','Casi… seguí intentando','Último intento'];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -355,7 +350,7 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
   check('who','err','send');check('who2','err2','send2');
   ['who','who2'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';$('err2').textContent='';build();}));
   document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
-  sync();
+  build();
 }
 </script>
 </body>
