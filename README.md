@@ -13,3 +13,13 @@ Todo lo pendiente está en el bloque **DATOS DE LA FIESTA** al principio del `<s
 3. En **Project Settings > API** copiá la *Project URL* y la clave pública *anon* (o *publishable*) y ponelas en `sbUrl` y `sbKey`.
 
 Esa clave es pública por diseño: solo deja ver el ranking y sumar puntajes. Sin estos datos el ranking queda guardado solo en cada celular.
+
+## Confirmaciones por Telegram
+
+"Jugador listo" y "Game over" guardan el nombre en la tabla `confirmaciones` y te llega un mensaje por Telegram. Si algo falla, la página ofrece mandarlo por WhatsApp.
+
+1. En Telegram hablale a **@BotFather**, mandá `/newbot` y seguí los pasos. Te da un **token** (secreto: no lo compartas).
+2. Mandale cualquier mensaje a tu bot nuevo.
+3. Abrí en el navegador `https://api.telegram.org/bot<TOKEN>/getUpdates` (con tu token). Buscá `"chat":{"id":` y copiá ese número: es tu **chat_id**.
+4. En Supabase, en **Vault**, creá dos secretos: `telegram_token` con el token y `telegram_chat_id` con el número.
+5. En **SQL Editor**, pegá y corré `supabase/confirmaciones.sql`.
