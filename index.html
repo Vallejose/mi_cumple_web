@@ -68,7 +68,7 @@ h1{font:clamp(40px,13vw,64px)/1.1 "Press Start 2P",monospace;margin:0 0 22px;tex
 
 .box{background:var(--box);border:4px solid var(--line);box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--edge);padding:16px;margin:0 8px 26px}
 h2{font:13px/1.5 "Press Start 2P",monospace;color:var(--coin);margin:0 0 12px}
-.kv{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px 10px;margin:0}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 24px;margin:0}
 .kv dt{color:var(--dim)}.kv dd{margin:0}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .b{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px;border:3px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:12px/1.5 "Press Start 2P",monospace;box-shadow:4px 4px 0 #000;cursor:pointer}
@@ -161,6 +161,7 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     <dt>Día</dt><dd>viernes 18/12/2026</dd>
     <dt>Hora</dt><dd id="hora"><span class="ph">a definir</span></dd>
     <dt>Mapa</dt><dd id="lugar"><span class="ph">lugar a definir</span></dd>
+    <dt>Comentario</dt><dd>Yo pongo la picada, vos traé lo que vayas a tomar!</dd>
   </dl>
   <div class="btns">
     <a class="b" id="calP" href="#" target="_blank" rel="noopener">GUARDAR FIESTA 18/12</a>
@@ -218,7 +219,7 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
      playlist: link de la playlist colaborativa de Spotify
      ====================================================================== */
   const P={
-    name:'',
+    name:'Sebass',
     phone:'59899247947',
     time:true,
     start:'2026-12-18T21:00:00-03:00',
