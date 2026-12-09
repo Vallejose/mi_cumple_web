@@ -204,9 +204,9 @@ input[type=text]{width:100%;font:18px "Pixelify Sans",sans-serif;padding:10px 12
     start:'2026-12-18T21:00:00-03:00',
     end:'2026-12-19T03:00:00-03:00',
     place:'',
-    mapUrl:'',
+    mapUrl:'https://maps.app.goo.gl/PSS9GdjN6w15AMN47',
     bday:'20261221',
-    playlist:'',
+    playlist:'https://open.spotify.com/playlist/62tXkgG9MQJArVXqFyqPBF',
     /* TOP 10 compartido (Supabase). Vacío = ranking solo en cada celular */
     sbUrl:'',
     sbKey:''
@@ -217,8 +217,8 @@ input[type=text]{width:100%;font:18px "Pixelify Sans",sans-serif;padding:10px 12
   const who=P.name||'el cumpleañero';
   if(P.time){const hm=d=>new Date(d).toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Montevideo'});
     $('hora').textContent=hm(P.start)+' a '+hm(P.end);$('horaNote').remove();}
-  if(P.place){const dd=$('lugar');dd.textContent='';
-    if(P.mapUrl){const a=document.createElement('a');a.href=P.mapUrl;a.target='_blank';a.rel='noopener';a.textContent=P.place;a.style.color='var(--coin)';dd.append(a);}else dd.textContent=P.place;}
+  if(P.place||P.mapUrl){const dd=$('lugar');dd.textContent='';
+    if(P.mapUrl){const a=document.createElement('a');a.href=P.mapUrl;a.target='_blank';a.rel='noopener';a.textContent=P.place||'Ver en Google Maps ↗';a.style.color='var(--coin)';dd.append(a);}else dd.textContent=P.place;}
   if(P.phone)$('phoneNote').remove();
 
   /* ---------- calendario y playlist ---------- */
