@@ -55,8 +55,11 @@ main{max-width:560px;margin:0 auto;padding:26px 0 40px}
 }
 .pad{padding:0 14px}
 .hero{max-width:560px;margin:0 auto}
+.lang{display:flex;justify-content:flex-end;gap:6px;padding-top:12px}
+.lang button{min-width:48px;min-height:40px;border:3px solid var(--edge);background:var(--bg);color:var(--dim);font:12px "Press Start 2P",monospace;cursor:pointer}
+.lang button[aria-pressed=true]{border-color:var(--coin);color:var(--coin)}
 .hero .xp{margin-bottom:18px}
-.unlock{font:12px/1.6 "Press Start 2P",monospace;color:var(--coin);margin:20px 0 6px;text-align:center}
+.unlock{font:12px/1.6 "Press Start 2P",monospace;color:var(--coin);margin:6px 0 6px;text-align:center}
 h1{font:clamp(40px,13vw,64px)/1.1 "Press Start 2P",monospace;margin:0 0 22px;text-align:center;text-shadow:4px 4px 0 var(--pink)}
 .sub{text-align:center;margin:10px 0 18px;color:var(--dim)}
 .xp{margin:0 0 26px}
@@ -118,13 +121,14 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
 </head>
 <body>
 <header class="pad hero">
-  <p class="unlock">¡NUEVO NIVEL DESBLOQUEADO!</p>
+  <div class="lang" role="group" aria-label="Idioma / Język"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="pl" aria-pressed="false">PL</button></div>
+  <p class="unlock"><span data-i18n="unlock">¡NUEVO NIVEL DESBLOQUEADO!</span></p>
   <h1>LEVEL 32</h1>
   <div class="xp">
     <div class="lab"><span>LV 31</span><span>LV 32</span></div>
     <div class="wrap">
-      <div class="track" role="progressbar" aria-label="Experiencia hasta el nivel 32" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
-      <span class="mark" id="mark" title="Día de la fiesta: viernes 18/12" aria-hidden="true"></span>
+      <div class="track" role="progressbar" aria-label="Experiencia hasta el nivel 32" data-i18n-aria="a_track" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
+      <span class="mark" id="mark" title="Día de la fiesta: viernes 18/12" data-i18n-title="mark" aria-hidden="true"></span>
     </div>
     <p class="pct" id="pct"></p>
   </div>
@@ -132,25 +136,25 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
 
 <div class="stage">
 <div class="game" id="game">
-  <canvas id="cv" width="160" height="100" role="img" aria-label="Minijuego en pixel art: un personaje con gorro de fiesta junta monedas y esquiva bichos sobre un atardecer"></canvas>
+  <canvas id="cv" width="160" height="100" role="img" data-i18n-aria="a_cv" aria-label="Minijuego en pixel art: un personaje con gorro de fiesta junta monedas y esquiva bichos sobre un atardecer"></canvas>
   <div class="hud"><span id="hudS">0</span><span class="lives" id="hudL"></span></div>
   <div class="ov" id="ovStart">
-    <h3>¡JUNTÁ MONEDAS!</h3>
-    <p>Mové al jugador tocando o arrastrando (o con las flechas). Esquivá los bichos.</p>
-    <button class="b main" id="play1" type="button" style="width:min(100%,300px)"><span class="blink">▶&nbsp;</span>JUGAR</button>
+    <h3><span data-i18n="g_title">¡JUNTÁ MONEDAS!</span></h3>
+    <p><span data-i18n="g_help">Mové al jugador tocando o arrastrando (o con las flechas). Esquivá los bichos.</span></p>
+    <button class="b main" id="play1" type="button" style="width:min(100%,300px)"><span class="blink">▶&nbsp;</span><span data-i18n="g_play">JUGAR</span></button>
   </div>
   <div class="ov" id="ovOver" hidden>
     <h3>GAME OVER</h3>
     <p id="ovScore"></p>
-    <div class="row" id="saveRow"><input type="text" id="pName" maxlength="20" autocomplete="nickname" placeholder="Tu nombre" aria-label="Tu nombre para el ranking"><button class="b" id="save" type="button">GUARDAR</button></div>
+    <div class="row" id="saveRow"><input type="text" id="pName" maxlength="20" autocomplete="nickname" placeholder="Tu nombre" data-i18n-ph="ph_name" aria-label="Tu nombre para el ranking" data-i18n-aria="a_rank"><button class="b" id="save" type="button"><span data-i18n="g_save">GUARDAR</span></button></div>
     <p id="saveMsg" class="err"></p>
-    <button class="b main" id="play2" type="button" style="width:min(100%,300px)">OTRA VEZ</button>
+    <button class="b main" id="play2" type="button" style="width:min(100%,300px)"><span data-i18n="g_again">OTRA VEZ</span></button>
   </div>
 </div>
 <section class="box topbox" aria-labelledby="h-top">
   <h2 id="h-top">TOP 10</h2>
-  <ol class="top" id="top"><li class="empty">Todavía nadie jugó. ¡Estrenalo!</li></ol>
-  <p class="note" id="topNote">Ranking guardado en este dispositivo.</p>
+  <ol class="top" id="top"><li class="empty"><span data-i18n="top_empty">Todavía nadie jugó. ¡Estrenalo!</span></li></ol>
+  <p class="note" id="topNote"><span data-i18n="top_local">Ranking guardado en este dispositivo.</span></p>
 </section>
 </div>
 
@@ -159,52 +163,52 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
 
 
 <section class="box" aria-labelledby="h-party">
-  <h2 id="h-party">MISION: LA FIESTA</h2>
+  <h2 id="h-party"><span data-i18n="m_title">MISION: LA FIESTA</span></h2>
   <dl class="kv">
-    <dt>Día</dt><dd>viernes 18/12/2026</dd>
-    <dt>Hora</dt><dd id="hora"><span class="ph">a definir</span></dd>
-    <dt>Mapa</dt><dd id="lugar"><span class="ph">lugar a definir</span></dd>
-    <dt>Consigna</dt><dd>Yo pongo la picada, vos traé lo que vayas a tomar!</dd>
+    <dt><span data-i18n="m_day">Día</span></dt><dd><span data-i18n="m_date">viernes 18/12/2026</span></dd>
+    <dt><span data-i18n="m_time">Hora</span></dt><dd id="hora"><span class="ph">a definir</span></dd>
+    <dt><span data-i18n="m_map">Mapa</span></dt><dd id="lugar"><span class="ph">lugar a definir</span></dd>
+    <dt><span data-i18n="m_rule">Consigna</span></dt><dd><span data-i18n="m_rule_t">Yo pongo la picada, vos traé lo que vayas a tomar!</span></dd>
   </dl>
   <div class="btns">
-    <a class="b" id="calP" href="#" target="_blank" rel="noopener">GUARDAR FIESTA 18/12</a>
-    <a class="b" id="calB" href="#" target="_blank" rel="noopener">GUARDAR CUMPLE 21/12</a>
+    <a class="b" id="calP" href="#" target="_blank" rel="noopener"><span data-i18n="cal_p">GUARDAR FIESTA 18/12</span></a>
+    <a class="b" id="calB" href="#" target="_blank" rel="noopener"><span data-i18n="cal_b">GUARDAR CUMPLE 21/12</span></a>
   </div>
-  <p class="note">Abren Google Calendar con el evento listo.<span id="horaNote"> La hora de la fiesta es provisoria hasta que la definamos.</span></p>
+  <p class="note"><span data-i18n="cal_note">Abren Google Calendar con el evento listo.</span><span id="horaNote"> La hora de la fiesta es provisoria hasta que la definamos.</span></p>
 </section>
 
 <section class="box" aria-labelledby="h-ost">
   <h2 id="h-ost">♪ SOUNDTRACK</h2>
-  <p style="margin:0">La música de este nivel la elegimos entre todos: sumá tus temas a la playlist colaborativa.</p>
+  <p style="margin:0"><span data-i18n="ost_t">La música de este nivel la elegimos entre todos: sumá tus temas a la playlist colaborativa.</span></p>
   <div class="btns"><span class="b off main" id="play" role="link" aria-disabled="true">LINK DE SPOTIFY PENDIENTE</span></div>
 </section>
 
 <section class="box" aria-labelledby="h-rsvp">
-  <h2 id="h-rsvp">¿TE UNIS A LA PARTY?</h2>
+  <h2 id="h-rsvp"><span data-i18n="r_title">¿TE UNIS A LA PARTY?</span></h2>
   <div class="choice" id="choice">
-    <button class="b ch yes" id="goYes" type="button" aria-expanded="false" aria-controls="yesPanel">JUGADOR LISTO<small>voy</small></button>
-    <button class="b ch no" id="goNo" type="button">GAME OVER<small>no puedo</small></button>
+    <button class="b ch yes" id="goYes" type="button" aria-expanded="false" aria-controls="yesPanel"><span data-i18n="r_yes">JUGADOR LISTO</span><small><span data-i18n="r_yes_s">voy</span></small></button>
+    <button class="b ch no" id="goNo" type="button">GAME OVER<small><span data-i18n="r_no_s">no puedo</span></small></button>
   </div>
   <p class="taunt" id="taunt" aria-live="polite"></p>
 
   <form class="panel" id="yesPanel" hidden novalidate>
-    <p class="lead">¡Si querés podés confirmar tu participación!</p>
-    <label class="f" for="who">Nombre del jugador</label>
-    <input type="text" id="who" autocomplete="name" placeholder="Tu nombre">
+    <p class="lead"><span data-i18n="r_lead">¡Si querés podés confirmar tu participación!</span></p>
+    <label class="f" for="who"><span data-i18n="r_name">Nombre del jugador</span></label>
+    <input type="text" id="who" autocomplete="name" placeholder="Tu nombre" data-i18n-ph="ph_name">
     <p class="err" id="err" role="alert"></p>
     <div class="btns"><button class="b main" id="send" type="submit"><span class="blink">▶&nbsp;</span>PRESS START</button></div>
     <p class="ok" id="ok" role="status"></p>
-    <p class="note" id="wa1" hidden>No se pudo guardar. <a href="#" target="_blank" rel="noopener">Avisá por WhatsApp</a>.</p>
+    <p class="note" id="wa1" hidden><span data-i18n="r_fail">No se pudo guardar.</span> <a href="#" target="_blank" rel="noopener" data-i18n="r_wa">Avisá por WhatsApp</a>.</p>
   </form>
 
   <form class="panel" id="noPanel" hidden novalidate>
-    <p style="margin:0 0 10px">Bueno, bueno… si de verdad no podés, avisá acá:</p>
-    <label class="f" for="who2">Tu nombre</label>
-    <input type="text" id="who2" autocomplete="name" placeholder="Tu nombre">
+    <p style="margin:0 0 10px"><span data-i18n="r_no_t">Bueno, bueno… si de verdad no podés, avisá acá:</span></p>
+    <label class="f" for="who2"><span data-i18n="r_name2">Tu nombre</span></label>
+    <input type="text" id="who2" autocomplete="name" placeholder="Tu nombre" data-i18n-ph="ph_name">
     <p class="err" id="err2" role="alert"></p>
-    <div class="btns"><button class="b main" id="send2" type="submit" style="background:#3a2034;color:var(--pink);border-color:var(--pink)">AVISAR</button></div>
+    <div class="btns"><button class="b main" id="send2" type="submit" style="background:#3a2034;color:var(--pink);border-color:var(--pink)"><span data-i18n="r_send2">AVISAR</span></button></div>
     <p class="ok" id="ok2" role="status"></p>
-    <p class="note" id="wa2" hidden>No se pudo guardar. <a href="#" target="_blank" rel="noopener">Avisá por WhatsApp</a>.</p>
+    <p class="note" id="wa2" hidden><span data-i18n="r_fail">No se pudo guardar.</span> <a href="#" target="_blank" rel="noopener" data-i18n="r_wa">Avisá por WhatsApp</a>.</p>
   </form>
 </section>
 <p class="foot">CONTINUE? 18/12</p>
@@ -236,19 +240,24 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     sbKey:'sb_publishable_aO74hyNsnmgeBoR1tUNhVQ_HQEWaoZ2'
   };
   const $=id=>document.getElementById(id);
+  const I18N={es:{"unlock": "¡NUEVO NIVEL DESBLOQUEADO!", "g_title": "¡JUNTÁ MONEDAS!", "g_help": "Mové al jugador tocando o arrastrando (o con las flechas). Esquivá los bichos.", "g_play": "JUGAR", "g_save": "GUARDAR", "g_again": "OTRA VEZ", "top_empty": "Todavía nadie jugó. ¡Estrenalo!", "top_local": "Ranking guardado en este dispositivo.", "top_shared": "Ranking compartido entre todos los invitados.", "m_title": "MISION: LA FIESTA", "m_day": "Día", "m_date": "viernes 18/12/2026", "m_time": "Hora", "m_map": "Mapa", "m_rule": "Consigna", "m_rule_t": "Yo pongo la picada, vos traé lo que vayas a tomar!", "m_maplink": "Ver en Google Maps ↗", "cal_p": "GUARDAR FIESTA 18/12", "cal_b": "GUARDAR CUMPLE 21/12", "cal_note": "Abren Google Calendar con el evento listo.", "ost_t": "La música de este nivel la elegimos entre todos: sumá tus temas a la playlist colaborativa.", "ost_btn": "▶ ABRIR PLAYLIST", "r_title": "¿TE UNIS A LA PARTY?", "r_yes": "JUGADOR LISTO", "r_yes_s": "voy", "r_no_s": "no puedo", "r_lead": "¡Si querés podés confirmar tu participación!", "r_name": "Nombre del jugador", "r_fail": "No se pudo guardar.", "r_wa": "Avisá por WhatsApp", "r_no_t": "Bueno, bueno… si de verdad no podés, avisá acá:", "r_name2": "Tu nombre", "r_send2": "AVISAR", "ph_name": "Tu nombre", "a_rank": "Tu nombre para el ranking", "a_track": "Experiencia hasta el nivel 32", "a_cv": "Minijuego en pixel art: un personaje con gorro de fiesta junta monedas y esquiva bichos sobre un atardecer", "hs": " hs", "score1": "Juntaste {n} punto.", "scoreN": "Juntaste {n} puntos.", "e_rank": "Poné tu nombre para el ranking.", "saved": "¡Guardado en el TOP 10!", "e_name": "Ingresá tu nombre.", "saving": "Guardando…", "ok_yes": "¡CONFIRMADO! NOS VEMOS EL 18/12", "ok_no": "AVISO ENVIADO. ¡TE VAMOS A EXTRAÑAR!", "t0": "¡Ey! ¿A dónde vas?", "t1": "No tan rápido…", "t2": "El botón no quiere", "t3": "Casi… seguí intentando", "t4": "Último intento", "t_go": "Está bien, te dejamos ir…", "cal_p_t": "Level 32: fiesta de {n}", "cal_p_d": "Nuevo nivel desbloqueado. ¡Vení a la party!", "cal_b_t": "Cumple 32 de {n}", "cal_b_d": "Hoy sube a nivel 32. ¡Mandale un saludo!", "mark": "Día de la fiesta: viernes 18/12"},
+    pl:{"unlock": "NOWY POZIOM ODBLOKOWANY!", "g_title": "ZBIERAJ MONETY!", "g_help": "Steruj postacią dotykając lub przeciągając (albo strzałkami). Unikaj robaków.", "g_play": "GRAJ", "g_save": "ZAPISZ", "g_again": "JESZCZE RAZ", "top_empty": "Nikt jeszcze nie grał. Bądź pierwszy!", "top_local": "Ranking zapisany na tym urządzeniu.", "top_shared": "Ranking wspólny dla wszystkich gości.", "m_title": "MISJA: IMPREZA", "m_day": "Dzień", "m_date": "piątek 18/12/2026", "m_time": "Godzina", "m_map": "Mapa", "m_rule": "Zadanie", "m_rule_t": "Ja stawiam przekąski, ty przynieś, co będziesz pić!", "m_maplink": "Zobacz w Google Maps ↗", "cal_p": "ZAPISZ IMPREZĘ 18/12", "cal_b": "ZAPISZ URODZINY 21/12", "cal_note": "Otwierają Kalendarz Google z gotowym wydarzeniem.", "ost_t": "Muzykę na ten poziom wybieramy razem: dodaj swoje utwory do wspólnej playlisty.", "ost_btn": "▶ PLAYLISTA", "r_title": "DOŁĄCZASZ DO IMPREZY?", "r_yes": "GRACZ GOTOWY", "r_yes_s": "będę", "r_no_s": "nie mogę", "r_lead": "Jeśli chcesz, potwierdź swój udział!", "r_name": "Imię gracza", "r_fail": "Nie udało się zapisać.", "r_wa": "Daj znać przez WhatsApp", "r_no_t": "No dobrze… jeśli naprawdę nie możesz, daj znać tutaj:", "r_name2": "Twoje imię", "r_send2": "POWIADOM", "ph_name": "Twoje imię", "a_rank": "Twoje imię do rankingu", "a_track": "Doświadczenie do poziomu 32", "a_cv": "Minigra w pixel arcie: postać w imprezowej czapeczce zbiera monety i unika robaków o zachodzie słońca", "hs": "", "score1": "Wynik: {n} pkt.", "scoreN": "Wynik: {n} pkt.", "e_rank": "Wpisz swoje imię do rankingu.", "saved": "Zapisano w TOP 10!", "e_name": "Wpisz swoje imię.", "saving": "Zapisywanie…", "ok_yes": "POTWIERDZONE! DO ZOBACZENIA 18/12", "ok_no": "WYSŁANE. A SZKODA!", "t0": "Hej! Dokąd idziesz?", "t1": "Nie tak szybko…", "t2": "Przycisk nie chce", "t3": "Prawie… próbuj dalej", "t4": "Ostatnia próba", "t_go": "No dobrze, puszczamy cię…", "cal_p_t": "Level 32: impreza {n}a", "cal_p_d": "Nowy poziom odblokowany. Wpadaj na imprezę!", "cal_b_t": "32. urodziny {n}a", "cal_b_d": "Dziś wbija na 32. poziom. Złóż mu życzenia!", "mark": "Dzień imprezy: piątek 18/12"}};
+  let LANG=(()=>{try{return localStorage.getItem('lv32-lang')}catch(e){return null}})()==='pl'?'pl':'es';
+  const T=k=>(I18N[LANG][k]??I18N.es[k]??k);
   const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
   const who=P.name||'el cumpleañero';
-  if(P.time){const hm=d=>new Date(d).toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Montevideo'});
-    $('hora').textContent=hm(P.start)+' hs';$('horaNote').remove();}
+  const hm=d=>new Date(d).toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Montevideo'});
+  if(P.time){    $('horaNote').remove();}
+  const setHora=()=>{if(P.time)$('hora').textContent=hm(P.start)+T('hs');};
   if(P.place||P.mapUrl){const dd=$('lugar');dd.textContent='';
-    if(P.mapUrl){const a=document.createElement('a');a.href=P.mapUrl;a.target='_blank';a.rel='noopener';a.textContent=P.place||'Ver en Google Maps ↗';a.style.color='var(--coin)';dd.append(a);}else dd.textContent=P.place;}
+    if(P.mapUrl){const a=document.createElement('a');a.href=P.mapUrl;a.target='_blank';a.rel='noopener';a.textContent=P.place||T('m_maplink');if(!P.place)a.dataset.i18n='m_maplink';a.style.color='var(--coin)';dd.append(a);}else dd.textContent=P.place;}
 
   /* ---------- calendario y playlist ---------- */
   const z=s=>new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const gcal=(t,d,det,loc)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+d+'&details='+encodeURIComponent(det)+(loc?'&location='+encodeURIComponent(loc):'');
-  $('calP').href=gcal('Level 32: fiesta de '+who,z(P.start)+'/'+z(P.end),'Nuevo nivel desbloqueado. ¡Vení a la party!',P.place);
-  $('calB').href=gcal('Cumple 32 de '+who,P.bday+'/20261222','Hoy sube a nivel 32. ¡Mandale un saludo!');
-  if(P.playlist){const a=document.createElement('a');a.className='b main';a.href=P.playlist;a.target='_blank';a.rel='noopener';a.textContent='▶ ABRIR PLAYLIST';$('play').replaceWith(a);}
+  const setCal=()=>{$('calP').href=gcal(T('cal_p_t').replace('{n}',who),z(P.start)+'/'+z(P.end),T('cal_p_d'),P.place);
+    $('calB').href=gcal(T('cal_b_t').replace('{n}',who),P.bday+'/20261222',T('cal_b_d'));};
+  if(P.playlist){const a=document.createElement('a');a.className='b main';a.href=P.playlist;a.target='_blank';a.rel='noopener';a.dataset.i18n='ost_btn';a.textContent=T('ost_btn');$('play').replaceWith(a);}
 
   /* ---------- barra de XP en vivo (del cumple 31 al 32, según día y hora actual) ---------- */
   const a0=new Date('2025-12-21T00:00:00-03:00').getTime(),a1=new Date('2026-12-21T00:00:00-03:00').getTime();
@@ -265,13 +274,13 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
   let shared=null,lastMine=null;
   const renderTop=()=>{const list=(shared||local).slice().sort((a,b)=>b.score-a.score).slice(0,10);
     $('top').innerHTML=list.length?list.map((r,i)=>`<li${r.me||(lastMine&&r.at===lastMine)?' class="me"':''}><span class="n">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="s">${Number(r.score)||0}</span></li>`).join('')
-      :'<li class="empty">Todavía nadie jugó. ¡Estrenalo!</li>';};
+      :'<li class="empty">'+T('top_empty')+'</li>';};
   renderTop();
   const SB=P.sbUrl&&P.sbKey?{url:P.sbUrl.replace(/\/$/,'')+'/rest/v1/scores',h:{apikey:P.sbKey,'Content-Type':'application/json'}}:null;
   const loadShared=async()=>{if(!SB)return;try{
     const r=await fetch(SB.url+'?select=name,score,at&order=score.desc,at.asc&limit=10',{headers:SB.h});if(!r.ok)return;
     shared=(await r.json()).map(v=>({name:String(v.name||'?').slice(0,20),score:Number(v.score)||0,at:new Date(v.at).getTime()}));
-    $('topNote').textContent='Ranking compartido entre todos los invitados.';renderTop();}catch(e){}};
+    $('topNote').dataset.i18n='top_shared';$('topNote').textContent=T('top_shared');renderTop();}catch(e){}};
   if(SB){loadShared();setInterval(()=>{if(!document.hidden)loadShared();},20000);}
   const saveScore=async(name,score)=>{
     const at=Date.now();
@@ -309,7 +318,7 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     items.forEach(it=>draw(SPR[it.k],it.x,it.y,2));
     if(!(inv>0&&Math.floor(inv*10)%2))draw(SPR.hero,hx,GY-HH,2);
     cx.font='8px monospace';cx.textAlign='center';pops.forEach(p=>{cx.fillStyle=p.c;cx.fillText(p.txt,p.x,p.y);});};
-  const over=()=>{st='over';$('ovScore').textContent=`Juntaste ${score} ${score===1?'punto':'puntos'}.`;
+  const over=()=>{st='over';$('ovScore').textContent=T(score===1?'score1':'scoreN').replace('{n}',score);
     $('pName').value=store.get('lv32-name')||$('who').value.trim()||'';$('saveMsg').textContent='';$('saveRow').hidden=score<=0;$('save').disabled=false;$('ovOver').hidden=false;};
   const loop=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;
     if(st==='play'){t+=dt;
@@ -340,8 +349,8 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
   document.addEventListener('visibilitychange',()=>{if(st!=='play')return;cancelAnimationFrame(raf);if(!document.hidden){last=performance.now();raf=requestAnimationFrame(loop);}});
   $('play1').addEventListener('click',start);$('play2').addEventListener('click',start);
   $('save').addEventListener('click',async()=>{const n=$('pName').value.trim().slice(0,20);
-    if(!n){$('saveMsg').textContent='Poné tu nombre para el ranking.';$('pName').focus();return;}
-    store.set('lv32-name',n);$('save').disabled=true;await saveScore(n,score);$('saveRow').hidden=true;$('saveMsg').textContent='¡Guardado en el TOP 10!';});
+    if(!n){$('saveMsg').textContent=T('e_rank');$('pName').focus();return;}
+    store.set('lv32-name',n);$('save').disabled=true;await saveScore(n,score);$('saveRow').hidden=true;$('saveMsg').textContent=T('saved');});
   $('pName').addEventListener('keydown',e=>{if(e.key==='Enter')$('save').click();});
   hud();frame();
 
@@ -352,26 +361,34 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
   const wa=t=>'https://wa.me/'+P.phone+'?text='+encodeURIComponent(t);
   const confirm=async(va,inp,err,btn,ok,fb)=>{
     const n=$(inp).value.trim().slice(0,40);$(err).textContent='';$(fb).hidden=true;
-    if(!n){$(err).textContent='Ingresá tu nombre.';$(inp).focus();return;}
-    store.set('lv32-name',n);$(btn).disabled=true;$(ok).textContent='Guardando…';
+    if(!n){$(err).textContent=T('e_name');$(inp).focus();return;}
+    store.set('lv32-name',n);$(btn).disabled=true;$(ok).textContent=T('saving');
     let saved=false;
     if(P.sbUrl&&P.sbKey){try{const r=await fetch(P.sbUrl.replace(/\/$/,'')+'/rest/v1/confirmaciones',{method:'POST',headers:{apikey:P.sbKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:n,va})});saved=r.ok;}catch(e){}}
-    if(saved){$(ok).textContent=va?'¡CONFIRMADO! NOS VEMOS EL 18/12':'AVISO ENVIADO. ¡TE VAMOS A EXTRAÑAR!';store.set('lv32-rsvp',va?'si':'no');}
+    if(saved){$(ok).textContent=T(va?'ok_yes':'ok_no');store.set('lv32-rsvp',va?'si':'no');}
     else{$(ok).textContent='';$(btn).disabled=false;const a=$(fb).querySelector('a');a.href=wa(MSG[va?'yes':'no'](n));$(fb).hidden=false;}};
   $('goYes').addEventListener('click',()=>{const open=$('yesPanel').hidden;$('yesPanel').hidden=!open;$('goYes').setAttribute('aria-expanded',String(open));$('noPanel').hidden=true;if(open)$('who').focus();});
-  const TAUNTS=['¡Ey! ¿A dónde vas?','No tan rápido…','El botón no quiere','Casi… seguí intentando','Último intento'];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('goNo').addEventListener('click',()=>{
     const btn=$('goNo');tries++;
-    if(tries>=6){btn.classList.add('gone');$('taunt').textContent='Está bien, te dejamos ir…';$('noPanel').hidden=false;$('yesPanel').hidden=true;$('goYes').setAttribute('aria-expanded','false');return;}
+    if(tries>=6){btn.classList.add('gone');$('taunt').textContent=T('t_go');$('noPanel').hidden=false;$('yesPanel').hidden=true;$('goYes').setAttribute('aria-expanded','false');return;}
     const s=Math.max(.4,1-tries*.12),w=$('choice').clientWidth,bw=btn.offsetWidth,bh=btn.offsetHeight;
     const minX=-btn.offsetLeft,maxX=w-btn.offsetLeft-bw,dx=reduce?0:minX+Math.random()*(maxX-minX),dy=reduce?0:(Math.random()*2-1)*bh*.6;
     btn.style.transform=`translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px) scale(${s})`;
-    $('taunt').textContent=TAUNTS[Math.min(tries-1,TAUNTS.length-1)];});
+    $('taunt').textContent=T('t'+Math.min(tries-1,4));});
   $('yesPanel').addEventListener('submit',e=>{e.preventDefault();confirm(true,'who','err','send','ok','wa1');});
   $('noPanel').addEventListener('submit',e=>{e.preventDefault();confirm(false,'who2','err2','send2','ok2','wa2');});
   ['who','who2'].forEach(id=>$(id).addEventListener('input',()=>{$('err').textContent='';$('err2').textContent='';}));
   document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
+  const applyLang=l=>{LANG=l;store.set('lv32-lang',l);document.documentElement.lang=l;
+    document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=T(e.dataset.i18n));
+    document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=T(e.dataset.i18nPh));
+    document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.i18nAria)));
+    document.querySelectorAll('[data-i18n-title]').forEach(e=>e.title=T(e.dataset.i18nTitle));
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+    setHora();setCal();renderTop();if(!$('ovOver').hidden&&$('ovScore').textContent)$('ovScore').textContent=T(score===1?'score1':'scoreN').replace('{n}',score);};
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.l)));
+  applyLang(LANG);
 }
 </script>
 </body>
