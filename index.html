@@ -209,7 +209,7 @@ input[type=text]{width:100%;font:18px "Pixelify Sans",sans-serif;padding:10px 12
     playlist:'https://open.spotify.com/playlist/62tXkgG9MQJArVXqFyqPBF',
     /* TOP 10 compartido (Supabase). Vacío = ranking solo en cada celular */
     sbUrl:'https://ajktguidfhoeerarllws.supabase.co',
-    sbKey:''
+    sbKey:'sb_publishable_aO74hyNsnmgeBoR1tUNhVQ_HQEWaoZ2'
   };
   const $=id=>document.getElementById(id);
   const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -245,7 +245,7 @@ input[type=text]{width:100%;font:18px "Pixelify Sans",sans-serif;padding:10px 12
     $('top').innerHTML=list.length?list.map((r,i)=>`<li${r.me||(lastMine&&r.at===lastMine)?' class="me"':''}><span class="n">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="s">${Number(r.score)||0}</span></li>`).join('')
       :'<li class="empty">Todavía nadie jugó. ¡Estrenalo!</li>';};
   renderTop();
-  const SB=P.sbUrl&&P.sbKey?{url:P.sbUrl.replace(/\/$/,'')+'/rest/v1/scores',h:{apikey:P.sbKey,Authorization:'Bearer '+P.sbKey,'Content-Type':'application/json'}}:null;
+  const SB=P.sbUrl&&P.sbKey?{url:P.sbUrl.replace(/\/$/,'')+'/rest/v1/scores',h:{apikey:P.sbKey,'Content-Type':'application/json'}}:null;
   const loadShared=async()=>{if(!SB)return;try{
     const r=await fetch(SB.url+'?select=name,score,at&order=score.desc,at.asc&limit=10',{headers:SB.h});if(!r.ok)return;
     shared=(await r.json()).map(v=>({name:String(v.name||'?').slice(0,20),score:Number(v.score)||0,at:new Date(v.at).getTime()}));
