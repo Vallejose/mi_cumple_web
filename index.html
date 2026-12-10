@@ -53,8 +53,15 @@ main{max-width:560px;margin:0 auto;padding:26px 0 40px}
 .topbox .top li{padding:3px 8px}
 @media(min-width:820px){
   .stage{max-width:1000px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;padding:16px 16px 0}
-  .topbox{margin:4px 4px 4px 0;display:flex;flex-direction:column}
-  .topbox .top{flex:1;align-content:start}
+  .stage{align-items:stretch}
+  .stage>.game{align-self:start}
+  /* TOP 10 tan alto como el juego: el juego fija el alto de la fila */
+  .topbox{margin:8px 8px 8px 0;display:flex;flex-direction:column;height:0;min-height:calc(100% - 16px);padding:12px 14px;overflow:hidden}
+  .topbox h2{margin-bottom:8px}
+  .topbox .top{flex:1;min-height:0;grid-template-rows:repeat(10,minmax(0,1fr));gap:3px}
+  .topbox .top li{grid-template-columns:2.2em minmax(0,1fr) auto;gap:6px;padding:0 8px;font-size:20px;line-height:1}
+  .topbox .top li.empty{grid-row:span 2}
+  .topbox .note{margin-top:8px;font-size:16px;line-height:1.2}
 }
 .pad{padding:0 14px}
 .hero{max-width:560px;margin:0 auto}
