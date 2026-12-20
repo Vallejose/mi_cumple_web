@@ -14,7 +14,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="400">
 <meta property="og:image:height" content="400">
-<meta property="og:image:alt" content="Level 32:">
+<meta property="og:image:alt" content="Level 32: cumple 21/12">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1a1c2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,8 +77,6 @@ h1{font:clamp(40px,13vw,64px)/1.1 "Press Start 2P",monospace;margin:0 0 22px;tex
 .xp .wrap{position:relative}
 .xp .track{height:20px;border:3px solid var(--line);background:var(--bg);padding:2px}
 .xp .fill{height:100%;background:repeating-linear-gradient(90deg,var(--grass) 0 10px,#2a9152 10px 12px);width:0}
-.xp .mark{position:absolute;top:-12px;bottom:-4px;width:4px;margin-left:-2px;background:var(--coin)}
-.xp .mark::before{content:"";position:absolute;top:0;left:-4px;width:12px;height:8px;background:var(--coin)}
 .xp .pct{margin:8px 0 0;font:12px/1.6 "Press Start 2P",monospace;color:var(--dim);text-align:center;font-variant-numeric:tabular-nums}
 
 .box{background:var(--box);border:4px solid var(--line);box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--edge);padding:16px;margin:0 8px 26px}
@@ -138,7 +136,6 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     <div class="lab"><span>LV 31</span><span>LV 32</span></div>
     <div class="wrap">
       <div class="track" role="progressbar" aria-label="Experiencia hasta el nivel 32" data-i18n-aria="a_track" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
-      <span class="mark" id="mark" title="Día de la fiesta:" data-i18n-title="mark" aria-hidden="true"></span>
     </div>
     <p class="pct" id="pct"></p>
   </div>
@@ -173,18 +170,11 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
 
 
 <section class="box" aria-labelledby="h-party">
-  <h2 id="h-party"><span data-i18n="m_title">MISION: LA FIESTA</span></h2>
-  <dl class="kv">
-    <dt><span data-i18n="m_day">Día</span></dt><dd><span data-i18n="m_date"></span></dd>
-    <dt><span data-i18n="m_time">Hora</span></dt><dd id="hora"><span class="ph">a definir</span></dd>
-    <dt><span data-i18n="m_map">Mapa</span></dt><dd id="lugar"><span class="ph">lugar a definir</span></dd>
-    <dt><span data-i18n="m_rule">Consigna</span></dt><dd><span data-i18n="m_rule_t">Yo pongo la picada, vos traé lo que vayas a tomar!</span></dd>
-  </dl>
+  <h2 id="h-party"><span data-i18n="m_title">MISION: EL CUMPLE</span></h2>
   <div class="btns">
-    <a class="b" id="calP" href="#" target="_blank" rel="noopener"><span data-i18n="cal_p">GUARDAR FIESTA</span></a>
     <a class="b" id="calB" href="#" target="_blank" rel="noopener"><span data-i18n="cal_b">GUARDAR CUMPLE 21/12</span></a>
   </div>
-  <p class="note"><span data-i18n="cal_note">Abren Google Calendar con el evento listo.</span><span id="horaNote"> La hora de la fiesta es provisoria hasta que la definamos.</span></p>
+  <p class="note"><span data-i18n="cal_note">Abre Google Calendar con el evento listo.</span></p>
 </section>
 
 <section class="box" aria-labelledby="h-ost">
@@ -208,7 +198,7 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     <p class="err" id="err" role="alert"></p>
     <div class="btns"><button class="b main" id="send" type="submit"><span class="blink">▶&nbsp;</span>PRESS START</button></div>
     <p class="ok" id="ok" role="status"></p>
-    <p class="note" id="wa1" hidden><span data-i18n="r_fail">No se pudo guardar.</span> <a href="#" target="_blank" rel="noopener" data-i18n="r_wa">Avisá por WhatsApp</a>.</p>
+    <p class="note" id="wa1" hidden><span data-i18n="r_fail">No se pudo guardar.</span></p>
   </form>
 
   <form class="panel" id="noPanel" hidden novalidate>
@@ -218,31 +208,21 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     <p class="err" id="err2" role="alert"></p>
     <div class="btns"><button class="b main" id="send2" type="submit" style="background:#3a2034;color:var(--pink);border-color:var(--pink)"><span data-i18n="r_send2">AVISAR</span></button></div>
     <p class="ok" id="ok2" role="status"></p>
-    <p class="note" id="wa2" hidden><span data-i18n="r_fail">No se pudo guardar.</span> <a href="#" target="_blank" rel="noopener" data-i18n="r_wa">Avisá por WhatsApp</a>.</p>
+    <p class="note" id="wa2" hidden><span data-i18n="r_fail">No se pudo guardar.</span></p>
   </form>
 </section>
-<p class="foot">CONTINUE?</p>
+<p class="foot">CONTINUE? 21/12</p>
 </main>
 
 <script>
 {
-  /* ================== DATOS DE LA FIESTA: completá acá ==================
+  /* ================== DATOS: completá acá ==================
      name:     tu nombre o apodo (vacío = se muestra "Tu nombre" marcado)
-     phone:    WhatsApp con código de país, solo números, ej. '59899123456'
-     time:     true cuando la hora de start/end sea la definitiva
-     start/end: inicio y fin de la fiesta (hora de Montevideo, -03:00)
-     place:    dirección o nombre del lugar
-     mapUrl:   link de Google Maps del lugar (opcional)
+     bday:     día del cumple (AAAAMMDD)
      playlist: link de la playlist colaborativa de Spotify
-     ====================================================================== */
+     ========================================================== */
   const P={
     name:'Sebass',
-    phone:'',
-    time:true,
-    start:'',
-    end:'',
-    place:'',
-    mapUrl:'',
     bday:'20261221',
     playlist:'https://open.spotify.com/playlist/62tXkgG9MQJArVXqFyqPBF',
     /* TOP 10 compartido (Supabase). Vacío = ranking solo en cada celular */
@@ -250,29 +230,20 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     sbKey:'sb_publishable_aO74hyNsnmgeBoR1tUNhVQ_HQEWaoZ2'
   };
   const $=id=>document.getElementById(id);
-  const I18N={es:{"unlock": "¡NUEVO NIVEL DESBLOQUEADO!", "g_title": "¡JUNTÁ MONEDAS!", "g_help": "Mové al jugador tocando o arrastrando (o con las flechas). Esquivá los bichos.", "g_play": "JUGAR", "g_save": "GUARDAR", "g_again": "OTRA VEZ", "top_empty": "Todavía nadie jugó. ¡Estrenalo!", "top_local": "Ranking guardado en este dispositivo.", "top_shared": "Ranking compartido entre todos los invitados.", "m_title": "MISION: LA FIESTA", "m_day": "Día", "m_date": "", "m_time": "Hora", "m_map": "Mapa", "m_rule": "Consigna", "m_rule_t": "Yo pongo la picada, vos traé lo que vayas a tomar!", "m_maplink": "Ver en Google Maps ↗", "cal_p": "GUARDAR FIESTA", "cal_b": "GUARDAR CUMPLE 21/12", "cal_note": "Abren Google Calendar con el evento listo.", "ost_t": "La música de este nivel la elegimos entre todos: sumá tus temas a la playlist colaborativa.", "ost_btn": "▶ ABRIR PLAYLIST", "r_title": "¿TE UNIS A LA PARTY?", "r_yes": "JUGADOR LISTO", "r_yes_s": "voy", "r_no_s": "no puedo", "r_lead": "¡Si querés podés confirmar tu participación!", "r_name": "Nombre del jugador", "r_fail": "No se pudo guardar.", "r_wa": "Avisá por WhatsApp", "r_no_t": "Bueno, bueno… si de verdad no podés, avisá acá:", "r_name2": "Tu nombre", "r_send2": "AVISAR", "ph_name": "Tu nombre", "a_rank": "Tu nombre para el ranking", "a_track": "Experiencia hasta el nivel 32", "a_cv": "Minijuego en pixel art: un personaje con gorro de fiesta junta monedas y esquiva bichos sobre un atardecer", "hs": " hs", "score1": "Juntaste {n} punto.", "scoreN": "Juntaste {n} puntos.", "e_rank": "Poné tu nombre para el ranking.", "saved": "¡Guardado en el TOP 10!", "e_save": "No se pudo subir al ranking compartido. Quedó guardado en este dispositivo.", "e_name": "Ingresá tu nombre.", "saving": "Guardando…", "ok_yes": "¡CONFIRMADO! NOS VEMOS EL", "ok_no": "AVISO ENVIADO. ¡TE VAMOS A EXTRAÑAR!", "t0": "¡Ey! ¿A dónde vas?", "t1": "No tan rápido…", "t2": "El botón no quiere", "t3": "Casi… seguí intentando", "t4": "Último intento", "t_go": "Está bien, te dejamos ir…", "cal_p_t": "Level 32: fiesta de {n}", "cal_p_d": "Nuevo nivel desbloqueado. ¡Vení a la party!", "cal_b_t": "Cumple 32 de {n}", "cal_b_d": "Hoy sube a nivel 32. ¡Mandale un saludo!", "mark": "Día de la fiesta:"},
-    pl:{"unlock": "NOWY POZIOM ODBLOKOWANY!", "g_title": "ZBIERAJ MONETY!", "g_help": "Steruj postacią dotykając lub przeciągając (albo strzałkami). Unikaj robaków.", "g_play": "GRAJ", "g_save": "ZAPISZ", "g_again": "JESZCZE RAZ", "top_empty": "Nikt jeszcze nie grał. Bądź pierwszy!", "top_local": "Ranking zapisany na tym urządzeniu.", "top_shared": "Ranking wspólny dla wszystkich gości.", "m_title": "MISJA: IMPREZA", "m_day": "Dzień", "m_date": "", "m_time": "Godzina", "m_map": "Mapa", "m_rule": "Zadanie", "m_rule_t": "Ja stawiam przekąski, ty przynieś, co będziesz pić!", "m_maplink": "Zobacz w Google Maps ↗", "cal_p": "ZAPISZ IMPREZĘ", "cal_b": "ZAPISZ URODZINY 21/12", "cal_note": "Otwierają Kalendarz Google z gotowym wydarzeniem.", "ost_t": "Muzykę na ten poziom wybieramy razem: dodaj swoje utwory do wspólnej playlisty.", "ost_btn": "▶ PLAYLISTA", "r_title": "DOŁĄCZASZ DO IMPREZY?", "r_yes": "GRACZ GOTOWY", "r_yes_s": "będę", "r_no_s": "nie mogę", "r_lead": "Jeśli chcesz, potwierdź swój udział!", "r_name": "Imię gracza", "r_fail": "Nie udało się zapisać.", "r_wa": "Daj znać przez WhatsApp", "r_no_t": "No dobrze… jeśli naprawdę nie możesz, daj znać tutaj:", "r_name2": "Twoje imię", "r_send2": "POWIADOM", "ph_name": "Twoje imię", "a_rank": "Twoje imię do rankingu", "a_track": "Doświadczenie do poziomu 32", "a_cv": "Minigra w pixel arcie: postać w imprezowej czapeczce zbiera monety i unika robaków o zachodzie słońca", "hs": "", "score1": "Wynik: {n} pkt.", "scoreN": "Wynik: {n} pkt.", "e_rank": "Wpisz swoje imię do rankingu.", "saved": "Zapisano w TOP 10!", "e_save": "Nie udało się zapisać we wspólnym rankingu. Zapisano na tym urządzeniu.", "e_name": "Wpisz swoje imię.", "saving": "Zapisywanie…", "ok_yes": "POTWIERDZONE! DO ZOBACZENIA", "ok_no": "WYSŁANE. A SZKODA!", "t0": "Hej! Dokąd idziesz?", "t1": "Nie tak szybko…", "t2": "Przycisk nie chce", "t3": "Prawie… próbuj dalej", "t4": "Ostatnia próba", "t_go": "No dobrze, puszczamy cię…", "cal_p_t": "Level 32: impreza {n}a", "cal_p_d": "Nowy poziom odblokowany. Wpadaj na imprezę!", "cal_b_t": "32. urodziny {n}a", "cal_b_d": "Dziś wbija na 32. poziom. Złóż mu życzenia!", "mark": "Dzień imprezy:"}};
+  const I18N={es:{"unlock": "¡NUEVO NIVEL DESBLOQUEADO!", "g_title": "¡JUNTÁ MONEDAS!", "g_help": "Mové al jugador tocando o arrastrando (o con las flechas). Esquivá los bichos.", "g_play": "JUGAR", "g_save": "GUARDAR", "g_again": "OTRA VEZ", "top_empty": "Todavía nadie jugó. ¡Estrenalo!", "top_local": "Ranking guardado en este dispositivo.", "top_shared": "Ranking compartido entre todos los invitados.", "m_title": "MISION: EL CUMPLE", "cal_b": "GUARDAR CUMPLE 21/12", "cal_note": "Abre Google Calendar con el evento listo.", "ost_t": "La música de este nivel la elegimos entre todos: sumá tus temas a la playlist colaborativa.", "ost_btn": "▶ ABRIR PLAYLIST", "r_title": "¿TE UNIS A LA PARTY?", "r_yes": "JUGADOR LISTO", "r_yes_s": "voy", "r_no_s": "no puedo", "r_lead": "¡Si querés podés confirmar tu participación!", "r_name": "Nombre del jugador", "r_fail": "No se pudo guardar.", "r_no_t": "Bueno, bueno… si de verdad no podés, avisá acá:", "r_name2": "Tu nombre", "r_send2": "AVISAR", "ph_name": "Tu nombre", "a_rank": "Tu nombre para el ranking", "a_track": "Experiencia hasta el nivel 32", "a_cv": "Minijuego en pixel art: un personaje con gorro de fiesta junta monedas y esquiva bichos sobre un atardecer", "score1": "Juntaste {n} punto.", "scoreN": "Juntaste {n} puntos.", "e_rank": "Poné tu nombre para el ranking.", "saved": "¡Guardado en el TOP 10!", "e_save": "No se pudo subir al ranking compartido. Quedó guardado en este dispositivo.", "e_name": "Ingresá tu nombre.", "saving": "Guardando…", "ok_yes": "¡CONFIRMADO!", "ok_no": "AVISO ENVIADO. ¡TE VAMOS A EXTRAÑAR!", "t0": "¡Ey! ¿A dónde vas?", "t1": "No tan rápido…", "t2": "El botón no quiere", "t3": "Casi… seguí intentando", "t4": "Último intento", "t_go": "Está bien, te dejamos ir…", "cal_b_t": "Cumple 32 de {n}", "cal_b_d": "Hoy sube a nivel 32. ¡Mandale un saludo!"},
+    pl:{"unlock": "NOWY POZIOM ODBLOKOWANY!", "g_title": "ZBIERAJ MONETY!", "g_help": "Steruj postacią dotykając lub przeciągając (albo strzałkami). Unikaj robaków.", "g_play": "GRAJ", "g_save": "ZAPISZ", "g_again": "JESZCZE RAZ", "top_empty": "Nikt jeszcze nie grał. Bądź pierwszy!", "top_local": "Ranking zapisany na tym urządzeniu.", "top_shared": "Ranking wspólny dla wszystkich gości.", "m_title": "MISJA: URODZINY", "cal_b": "ZAPISZ URODZINY 21/12", "cal_note": "Otwiera Kalendarz Google z gotowym wydarzeniem.", "ost_t": "Muzykę na ten poziom wybieramy razem: dodaj swoje utwory do wspólnej playlisty.", "ost_btn": "▶ PLAYLISTA", "r_title": "DOŁĄCZASZ DO IMPREZY?", "r_yes": "GRACZ GOTOWY", "r_yes_s": "będę", "r_no_s": "nie mogę", "r_lead": "Jeśli chcesz, potwierdź swój udział!", "r_name": "Imię gracza", "r_fail": "Nie udało się zapisać.", "r_no_t": "No dobrze… jeśli naprawdę nie możesz, daj znać tutaj:", "r_name2": "Twoje imię", "r_send2": "POWIADOM", "ph_name": "Twoje imię", "a_rank": "Twoje imię do rankingu", "a_track": "Doświadczenie do poziomu 32", "a_cv": "Minigra w pixel arcie: postać w imprezowej czapeczce zbiera monety i unika robaków o zachodzie słońca", "score1": "Wynik: {n} pkt.", "scoreN": "Wynik: {n} pkt.", "e_rank": "Wpisz swoje imię do rankingu.", "saved": "Zapisano w TOP 10!", "e_save": "Nie udało się zapisać we wspólnym rankingu. Zapisano na tym urządzeniu.", "e_name": "Wpisz swoje imię.", "saving": "Zapisywanie…", "ok_yes": "POTWIERDZONE!", "ok_no": "WYSŁANE. A SZKODA!", "t0": "Hej! Dokąd idziesz?", "t1": "Nie tak szybko…", "t2": "Przycisk nie chce", "t3": "Prawie… próbuj dalej", "t4": "Ostatnia próba", "t_go": "No dobrze, puszczamy cię…", "cal_b_t": "32. urodziny {n}a", "cal_b_d": "Dziś wbija na 32. poziom. Złóż mu życzenia!"}};
   let LANG=(()=>{try{return localStorage.getItem('lv32-lang')}catch(e){return null}})()==='pl'?'pl':'es';
   const T=k=>(I18N[LANG][k]??I18N.es[k]??k);
   const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
   const who=P.name||'el cumpleañero';
-  const hm=d=>new Date(d).toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Montevideo'});
-  if(P.time){    $('horaNote').remove();}
-  const setHora=()=>{if(P.time)$('hora').textContent=hm(P.start)+T('hs');};
-  if(P.place||P.mapUrl){const dd=$('lugar');dd.textContent='';
-    if(P.mapUrl){const a=document.createElement('a');a.href=P.mapUrl;a.target='_blank';a.rel='noopener';a.textContent=P.place||T('m_maplink');if(!P.place)a.dataset.i18n='m_maplink';a.style.color='var(--coin)';dd.append(a);}else dd.textContent=P.place;}
 
   /* ---------- calendario y playlist ---------- */
-  const z=s=>new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const gcal=(t,d,det,loc)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+d+'&details='+encodeURIComponent(det)+(loc?'&location='+encodeURIComponent(loc):'');
-  const setCal=()=>{$('calP').href=gcal(T('cal_p_t').replace('{n}',who),z(P.start)+'/'+z(P.end),T('cal_p_d'),P.place);
-    $('calB').href=gcal(T('cal_b_t').replace('{n}',who),P.bday+'/20261222',T('cal_b_d'));};
+  const setCal=()=>{$('calB').href=gcal(T('cal_b_t').replace('{n}',who),P.bday+'/20261222',T('cal_b_d'));};
   if(P.playlist){const a=document.createElement('a');a.className='b main';a.href=P.playlist;a.target='_blank';a.rel='noopener';a.dataset.i18n='ost_btn';a.textContent=T('ost_btn');$('play').replaceWith(a);}
 
   /* ---------- barra de XP en vivo (del cumple 31 al 32, según día y hora actual) ---------- */
   const a0=new Date('2025-12-21T00:00:00-03:00').getTime(),a1=new Date('2026-12-21T00:00:00-03:00').getTime();
-  const partyPct=(new Date(P.start).getTime()-a0)/(a1-a0)*100;
-  $('mark').style.left=partyPct.toFixed(3)+'%';
   const xp=()=>{const p=Math.max(0,Math.min(100,(Date.now()-a0)/(a1-a0)*100));
     $('fill').style.width=p.toFixed(3)+'%';$('track').setAttribute('aria-valuenow',Math.round(p));
     $('pct').textContent=p>=100?'100%':p.toFixed(4).replace('.',',')+'%';};
@@ -374,8 +345,6 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
   /* ---------- confirmación ---------- */
   let tries=0;
   const name0=store.get('lv32-name');if(name0){$('who').value=name0;$('who2').value=name0;}
-  const MSG={yes:n=>`🎮 Jugador ${n} listo para el Level 32.`,no:n=>`👾 Game over para ${n}: no llego a la fiesta. ¡Feliz nivel 32!`};
-  const wa=t=>'https://wa.me/'+P.phone+'?text='+encodeURIComponent(t);
   const confirm=async(va,inp,err,btn,ok,fb)=>{
     const n=$(inp).value.trim().slice(0,40);$(err).textContent='';$(fb).hidden=true;
     if(!n){$(err).textContent=T('e_name');$(inp).focus();return;}
@@ -383,7 +352,7 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     let saved=false;
     if(P.sbUrl&&P.sbKey){try{const r=await fetch(P.sbUrl.replace(/\/$/,'')+'/rest/v1/confirmaciones',{method:'POST',headers:{apikey:P.sbKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:n,va})});saved=r.ok;}catch(e){}}
     if(saved){$(ok).textContent=T(va?'ok_yes':'ok_no');store.set('lv32-rsvp',va?'si':'no');}
-    else{$(ok).textContent='';$(btn).disabled=false;const a=$(fb).querySelector('a');a.href=wa(MSG[va?'yes':'no'](n));$(fb).hidden=false;}};
+    else{$(ok).textContent='';$(btn).disabled=false;$(fb).hidden=false;}};
   $('goYes').addEventListener('click',()=>{const open=$('yesPanel').hidden;$('yesPanel').hidden=!open;$('goYes').setAttribute('aria-expanded',String(open));$('noPanel').hidden=true;if(open)$('who').focus();});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('goNo').addEventListener('click',()=>{
@@ -403,7 +372,7 @@ input[type=text]{width:100%;font:24px "Jersey 10",sans-serif;padding:10px 12px;b
     document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.i18nAria)));
     document.querySelectorAll('[data-i18n-title]').forEach(e=>e.title=T(e.dataset.i18nTitle));
     document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
-    setHora();setCal();renderTop();if(!$('ovOver').hidden&&$('ovScore').textContent)$('ovScore').textContent=T(score===1?'score1':'scoreN').replace('{n}',score);};
+    setCal();renderTop();if(!$('ovOver').hidden&&$('ovScore').textContent)$('ovScore').textContent=T(score===1?'score1':'scoreN').replace('{n}',score);};
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.l)));
   applyLang(LANG);
 }

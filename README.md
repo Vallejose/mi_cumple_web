@@ -4,7 +4,7 @@ Invitación a la fiesta del Level 32. Una sola página: `index.html`.
 
 ## Completar los datos
 
-Todo lo pendiente está en el bloque **DATOS DE LA FIESTA** al principio del `<script>` en `index.html`: nombre, WhatsApp, hora, lugar, link de Maps y playlist de Spotify.
+Todo lo pendiente está en el bloque **DATOS DE LA FIESTA** al principio del `<script>` en `index.html`: nombre, día del cumple y playlist de Spotify.
 
 ## TOP 10 compartido (Supabase)
 
@@ -16,7 +16,7 @@ Esa clave es pública por diseño: solo deja ver el ranking y sumar puntajes. Si
 
 ## Confirmaciones por Telegram
 
-"Jugador listo" y "Game over" guardan el nombre en la tabla `confirmaciones` y te llega un mensaje por Telegram. Si algo falla, la página ofrece mandarlo por WhatsApp.
+"Jugador listo" y "Game over" guardan el nombre en la tabla `confirmaciones` y te llega un mensaje por Telegram. Si algo falla, la página lo avisa.
 
 1. En Telegram hablale a **@BotFather**, mandá `/newbot` y seguí los pasos. Te da un **token** (secreto: no lo compartas).
 2. Mandale cualquier mensaje a tu bot nuevo.
